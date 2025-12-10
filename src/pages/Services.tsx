@@ -12,8 +12,13 @@ import {
   Search, 
   Cloud,
   ArrowRight,
-  Check
+  Check,
+  MessageSquare,
+  Brain,
+  Zap,
+  Globe
 } from "lucide-react";
+import aiChatbot from "@/assets/ai-chatbot.jpg";
 
 const services = [
   {
@@ -74,6 +79,29 @@ const services = [
   },
 ];
 
+const aiFeatures = [
+  {
+    icon: MessageSquare,
+    title: "Custom Chatbots",
+    description: "AI-powered chatbots tailored to your business needs. Handle customer inquiries, bookings, and support 24/7.",
+  },
+  {
+    icon: Brain,
+    title: "AI Integration",
+    description: "Seamlessly integrate OpenAI, GPT, Claude, and other AI models into your existing applications.",
+  },
+  {
+    icon: Zap,
+    title: "Process Automation",
+    description: "Automate repetitive tasks with intelligent workflows. Save time and reduce human error.",
+  },
+  {
+    icon: Globe,
+    title: "Multi-Language Support",
+    description: "AI agents that communicate in multiple languages, expanding your global reach.",
+  },
+];
+
 const Services = () => {
   return (
     <div className="min-h-screen bg-background">
@@ -97,14 +125,91 @@ const Services = () => {
           </div>
         </section>
 
+        {/* AI & Chatbot Featured Section */}
+        <section className="py-24 bg-card relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-0 w-96 h-96 bg-secondary/10 rounded-full blur-3xl" />
+          
+          <div className="container mx-auto px-4 relative z-10">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <span className="text-primary font-semibold text-sm uppercase tracking-wider">Featured Service</span>
+                <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold mt-2 mb-6">
+                  AI Chatbots & <span className="gradient-text">Smart Agents</span>
+                </h2>
+                <p className="text-muted-foreground text-lg mb-8">
+                  We specialize in building intelligent AI chatbots and agents that transform how businesses interact with customers. From customer support automation to lead generation, our AI solutions work 24/7 to grow your business.
+                </p>
+                
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                  {aiFeatures.map((feature) => (
+                    <div key={feature.title} className="flex items-start gap-3">
+                      <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center flex-shrink-0">
+                        <feature.icon className="w-5 h-5 text-primary" />
+                      </div>
+                      <div>
+                        <h4 className="text-foreground font-semibold text-sm">{feature.title}</h4>
+                        <p className="text-muted-foreground text-xs mt-1">{feature.description}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap gap-3 mb-8">
+                  {["OpenAI GPT", "Claude AI", "Custom LLMs", "WhatsApp Bots", "Website Chat", "Telegram Bots"].map((tech) => (
+                    <span key={tech} className="px-4 py-2 rounded-full bg-muted text-muted-foreground text-sm border border-border">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <Link to="/contact">
+                  <Button variant="hero" size="lg">
+                    Get AI Chatbot for Your Business
+                  </Button>
+                </Link>
+              </div>
+
+              <div className="relative">
+                <div className="absolute inset-0 bg-gradient-to-br from-secondary/30 to-primary/30 rounded-2xl blur-3xl" />
+                <img
+                  src={aiChatbot}
+                  alt="AI Chatbot Interface"
+                  className="relative rounded-2xl shadow-2xl border border-border"
+                />
+                <div className="absolute -bottom-6 -right-6 bg-card p-4 rounded-xl border border-border shadow-xl">
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-secondary to-primary flex items-center justify-center">
+                      <Bot className="w-6 h-6 text-primary-foreground" />
+                    </div>
+                    <div>
+                      <p className="text-foreground font-semibold text-sm">AI-Powered</p>
+                      <p className="text-primary text-xs">24/7 Automated Support</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Services Grid */}
-        <section className="py-24 bg-card">
+        <section className="py-24 bg-background">
           <div className="container mx-auto px-4">
+            <div className="text-center mb-16">
+              <h2 className="section-title mb-4">
+                Complete Digital <span className="gradient-text">Solutions</span>
+              </h2>
+              <p className="section-subtitle">
+                Everything you need to build, launch, and scale your digital presence.
+              </p>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {services.map((service, index) => (
                 <div
                   key={service.title}
-                  className="bg-background p-8 rounded-2xl border border-border card-hover group"
+                  className="bg-card p-8 rounded-2xl border border-border card-hover group"
                 >
                   <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${service.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
                     <service.icon className="w-8 h-8 text-primary" />
@@ -126,7 +231,7 @@ const Services = () => {
         </section>
 
         {/* Process Section */}
-        <section className="py-24 bg-background">
+        <section className="py-24 bg-card">
           <div className="container mx-auto px-4">
             <div className="text-center mb-16">
               <h2 className="section-title mb-4">
@@ -151,6 +256,35 @@ const Services = () => {
                   <h3 className="text-foreground font-display font-semibold text-xl mb-3">{phase.title}</h3>
                   <p className="text-muted-foreground text-sm">{phase.description}</p>
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Technologies Section */}
+        <section className="py-24 bg-background">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-16">
+              <h2 className="section-title mb-4">
+                Technologies We <span className="gradient-text">Master</span>
+              </h2>
+              <p className="section-subtitle">
+                We stay ahead of the curve with the latest technologies and frameworks.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap justify-center gap-4">
+              {[
+                "React", "Next.js", "Node.js", "TypeScript", "Python", "Flutter",
+                "React Native", "AWS", "Azure", "MongoDB", "PostgreSQL", "Firebase",
+                "OpenAI", "TensorFlow", "Docker", "Kubernetes", "GraphQL", "Stripe"
+              ].map((tech) => (
+                <span
+                  key={tech}
+                  className="px-6 py-3 rounded-full bg-card border border-border text-foreground font-medium hover:border-primary hover:text-primary transition-colors cursor-default"
+                >
+                  {tech}
+                </span>
               ))}
             </div>
           </div>
