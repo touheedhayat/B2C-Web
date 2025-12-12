@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, Monitor, Smartphone, Box } from "lucide-react";
+import { ExternalLink, Monitor, Smartphone, Box, Palette } from "lucide-react";
 
 // Web Apps
 import portfolioAthlinko from "@/assets/portfolio-athlinko.jpg";
@@ -17,12 +17,14 @@ import portfolioWeb1 from "@/assets/portfolio-web-1.jpg";
 import portfolioEcommerceApp from "@/assets/portfolio-ecommerce-app.jpg";
 import portfolioEvCharging from "@/assets/portfolio-ev-charging.jpg";
 import portfolioCarMarketplace from "@/assets/portfolio-car-marketplace.jpg";
+import portfolioMobile1 from "@/assets/portfolio-mobile-1.jpg";
+import portfolioMobile2 from "@/assets/portfolio-mobile-2.jpg";
 
 // 3D Modeling
 import portfolio3d1 from "@/assets/portfolio-3d-1.jpg";
 import portfolio3d2 from "@/assets/portfolio-3d-2.jpg";
 
-const categories = ["All", "Web Apps", "Mobile Apps", "3D Modeling"];
+const categories = ["All", "Web Apps", "Mobile Apps", "UI/UX Design", "3D Modeling"];
 
 const projects = [
   // Web Apps
@@ -99,22 +101,95 @@ const projects = [
     image: portfolioCarMarketplace,
     technologies: ["React Native", "Payment Gateway", "AR/360°", "Chat"],
   },
-  // 3D Modeling
   {
     id: 10,
-    title: "Premium Headphones",
+    title: "FitTrack Pro - Fitness App",
+    category: "Mobile Apps",
+    description: "Complete fitness tracking application with workout plans, progress monitoring, personalized recommendations, and social fitness challenges.",
+    image: portfolioMobile1,
+    technologies: ["React Native", "Firebase", "AI Coach", "HealthKit"],
+  },
+  {
+    id: 11,
+    title: "FoodieExpress - Delivery App",
+    category: "Mobile Apps",
+    description: "Food delivery app with restaurant listings, real-time order tracking, secure payment integration, and personalized recommendations.",
+    image: portfolioMobile2,
+    technologies: ["Flutter", "Stripe", "Google Maps", "Real-time"],
+  },
+  // UI/UX Design
+  {
+    id: 12,
+    title: "E-Commerce App UI Kit",
+    category: "UI/UX Design",
+    description: "Complete UI/UX design system for e-commerce applications with dark theme, modern components, and seamless user flows.",
+    image: portfolioEcommerceApp,
+    technologies: ["Figma", "Design System", "Prototyping", "User Research"],
+  },
+  {
+    id: 13,
+    title: "EV Charging App Design",
+    category: "UI/UX Design",
+    description: "Modern and intuitive UI/UX design for electric vehicle charging application with map integration and real-time status updates.",
+    image: portfolioEvCharging,
+    technologies: ["Figma", "Adobe XD", "User Testing", "Wireframes"],
+  },
+  {
+    id: 14,
+    title: "Car Marketplace UI Design",
+    category: "UI/UX Design",
+    description: "Premium automotive marketplace interface design with clean layouts, intuitive navigation, and engaging visual hierarchy.",
+    image: portfolioCarMarketplace,
+    technologies: ["Figma", "Sketch", "Motion Design", "A/B Testing"],
+  },
+  {
+    id: 15,
+    title: "SaaS Dashboard Design",
+    category: "UI/UX Design",
+    description: "Comprehensive dashboard UI/UX design for SaaS platforms with data visualization, analytics widgets, and responsive layouts.",
+    image: portfolioRealEstatePro,
+    technologies: ["Figma", "Design Tokens", "Component Library", "Accessibility"],
+  },
+  // 3D Modeling
+  {
+    id: 16,
+    title: "Premium Headphones 3D",
     category: "3D Modeling",
     description: "Photorealistic 3D product visualization for premium wireless headphones with detailed materials, textures, and studio lighting setup.",
     image: portfolio3d1,
     technologies: ["Blender", "Substance", "V-Ray", "Product Design"],
   },
   {
-    id: 11,
+    id: 17,
     title: "Luxury Villa Visualization",
     category: "3D Modeling",
     description: "Architectural visualization for a luxury residential project with realistic evening lighting, landscaping, and interior design elements.",
     image: portfolio3d2,
     technologies: ["3ds Max", "Corona", "Photoshop", "Architecture"],
+  },
+  {
+    id: 18,
+    title: "Product Packaging 3D",
+    category: "3D Modeling",
+    description: "High-quality 3D product packaging visualization for consumer goods with realistic materials and professional lighting.",
+    image: portfolio3d1,
+    technologies: ["Blender", "KeyShot", "Packaging Design", "CGI"],
+  },
+  {
+    id: 19,
+    title: "Interior Design Render",
+    category: "3D Modeling",
+    description: "Photorealistic interior design visualization with furniture modeling, material texturing, and natural lighting simulation.",
+    image: portfolio3d2,
+    technologies: ["3ds Max", "V-Ray", "Interior Design", "Rendering"],
+  },
+  {
+    id: 20,
+    title: "Game Asset Characters",
+    category: "3D Modeling",
+    description: "High-poly character models for gaming with detailed textures, rigging, and animation-ready mesh topology.",
+    image: portfolio3d1,
+    technologies: ["ZBrush", "Maya", "Substance Painter", "Game Dev"],
   },
 ];
 
@@ -122,6 +197,7 @@ const categoryCounts = {
   "All": projects.length,
   "Web Apps": projects.filter(p => p.category === "Web Apps").length,
   "Mobile Apps": projects.filter(p => p.category === "Mobile Apps").length,
+  "UI/UX Design": projects.filter(p => p.category === "UI/UX Design").length,
   "3D Modeling": projects.filter(p => p.category === "3D Modeling").length,
 };
 
@@ -129,6 +205,7 @@ const categoryIcons = {
   "All": null,
   "Web Apps": Monitor,
   "Mobile Apps": Smartphone,
+  "UI/UX Design": Palette,
   "3D Modeling": Box,
 };
 
@@ -151,7 +228,7 @@ const Portfolio = () => {
               Our <span className="gradient-text">Portfolio</span>
             </h1>
             <p className="text-muted-foreground text-lg max-w-3xl mx-auto mb-8">
-              Explore our collection of successful projects across web development, mobile apps, and 3D modeling. Each project represents our commitment to excellence.
+              Explore our collection of successful projects across web development, mobile apps, UI/UX design, and 3D modeling. Each project represents our commitment to excellence.
             </p>
             
             {/* Stats */}
@@ -163,6 +240,10 @@ const Portfolio = () => {
               <div className="text-center">
                 <div className="font-display text-4xl font-bold gradient-text">{categoryCounts["Mobile Apps"]}</div>
                 <p className="text-muted-foreground text-sm mt-1">Mobile Apps</p>
+              </div>
+              <div className="text-center">
+                <div className="font-display text-4xl font-bold gradient-text">{categoryCounts["UI/UX Design"]}</div>
+                <p className="text-muted-foreground text-sm mt-1">UI/UX Designs</p>
               </div>
               <div className="text-center">
                 <div className="font-display text-4xl font-bold gradient-text">{categoryCounts["3D Modeling"]}</div>
@@ -190,11 +271,6 @@ const Portfolio = () => {
                   >
                     {Icon && <Icon className="w-4 h-4" />}
                     {category}
-                    <span className={`text-xs px-2 py-0.5 rounded-full ${
-                      activeCategory === category ? "bg-primary-foreground/20" : "bg-background"
-                    }`}>
-                      {categoryCounts[category as keyof typeof categoryCounts]}
-                    </span>
                   </button>
                 );
               })}
@@ -212,7 +288,6 @@ const Portfolio = () => {
                   <div className="flex items-center gap-3 mb-8">
                     <Monitor className="w-6 h-6 text-primary" />
                     <h2 className="font-display text-2xl font-bold text-foreground">Web Applications</h2>
-                    <span className="text-muted-foreground">({categoryCounts["Web Apps"]} Projects)</span>
                   </div>
                 )}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -261,11 +336,58 @@ const Portfolio = () => {
                   <div className="flex items-center gap-3 mb-8">
                     <Smartphone className="w-6 h-6 text-primary" />
                     <h2 className="font-display text-2xl font-bold text-foreground">Mobile Applications</h2>
-                    <span className="text-muted-foreground">({categoryCounts["Mobile Apps"]} Projects)</span>
                   </div>
                 )}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                   {(activeCategory === "All" ? projects.filter(p => p.category === "Mobile Apps") : filteredProjects.filter(p => p.category === "Mobile Apps")).map((project) => (
+                    <div
+                      key={project.id}
+                      className="bg-card rounded-2xl overflow-hidden border border-border card-hover group"
+                    >
+                      <div className="relative overflow-hidden aspect-video">
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                          <Button variant="hero" size="sm">
+                            View Project <ExternalLink className="ml-2 w-4 h-4" />
+                          </Button>
+                        </div>
+                      </div>
+                      <div className="p-6">
+                        <span className="text-primary text-sm font-medium">{project.category}</span>
+                        <h3 className="text-foreground font-display font-semibold text-xl mt-2 mb-3">{project.title}</h3>
+                        <p className="text-muted-foreground text-sm mb-4">{project.description}</p>
+                        <div className="flex flex-wrap gap-2">
+                          {project.technologies.map((tech) => (
+                            <span
+                              key={tech}
+                              className="px-3 py-1 rounded-full bg-muted text-muted-foreground text-xs"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* UI/UX Design Section */}
+            {(activeCategory === "All" || activeCategory === "UI/UX Design") && (
+              <div className="mb-16">
+                {activeCategory === "All" && (
+                  <div className="flex items-center gap-3 mb-8">
+                    <Palette className="w-6 h-6 text-primary" />
+                    <h2 className="font-display text-2xl font-bold text-foreground">UI/UX Design</h2>
+                  </div>
+                )}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                  {(activeCategory === "All" ? projects.filter(p => p.category === "UI/UX Design") : filteredProjects.filter(p => p.category === "UI/UX Design")).map((project) => (
                     <div
                       key={project.id}
                       className="bg-card rounded-2xl overflow-hidden border border-border card-hover group"
@@ -310,7 +432,6 @@ const Portfolio = () => {
                   <div className="flex items-center gap-3 mb-8">
                     <Box className="w-6 h-6 text-primary" />
                     <h2 className="font-display text-2xl font-bold text-foreground">3D Modeling & Visualization</h2>
-                    <span className="text-muted-foreground">({categoryCounts["3D Modeling"]} Projects)</span>
                   </div>
                 )}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
