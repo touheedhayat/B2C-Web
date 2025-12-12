@@ -4,14 +4,21 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Monitor, Smartphone, Box } from "lucide-react";
+
+// Web Apps
+import portfolioAthlinko from "@/assets/portfolio-athlinko.jpg";
+import portfolioAirdna from "@/assets/portfolio-airdna.png";
+import portfolioOptiml from "@/assets/portfolio-optiml.png";
+import portfolioExploreLocations from "@/assets/portfolio-explore-locations.png";
+import portfolioRealEstatePro from "@/assets/portfolio-realestate-pro.png";
 import portfolioWeb1 from "@/assets/portfolio-web-1.jpg";
-import portfolioWeb2 from "@/assets/portfolio-web-2.jpg";
-import portfolioWeb3 from "@/assets/portfolio-web-3.jpg";
-import portfolioWeb4 from "@/assets/portfolio-web-4.jpg";
-import portfolioWeb5 from "@/assets/portfolio-web-5.jpg";
-import portfolioWeb6 from "@/assets/portfolio-web-6.jpg";
-import portfolioMobile1 from "@/assets/portfolio-mobile-1.jpg";
-import portfolioMobile2 from "@/assets/portfolio-mobile-2.jpg";
+
+// Mobile Apps
+import portfolioEcommerceApp from "@/assets/portfolio-ecommerce-app.jpg";
+import portfolioEvCharging from "@/assets/portfolio-ev-charging.jpg";
+import portfolioCarMarketplace from "@/assets/portfolio-car-marketplace.jpg";
+
+// 3D Modeling
 import portfolio3d1 from "@/assets/portfolio-3d-1.jpg";
 import portfolio3d2 from "@/assets/portfolio-3d-2.jpg";
 
@@ -21,85 +28,93 @@ const projects = [
   // Web Apps
   {
     id: 1,
-    title: "E-Commerce Dashboard",
+    title: "Athlinko - Sports Analytics",
     category: "Web Apps",
-    description: "A comprehensive e-commerce management dashboard with real-time analytics, inventory management, and sales tracking.",
-    image: portfolioWeb1,
-    technologies: ["React", "Node.js", "MongoDB"],
+    description: "Comprehensive sports analytics platform with priority management, detailed player insights, and real-time performance tracking for sports organizations.",
+    image: portfolioAthlinko,
+    technologies: ["React", "Node.js", "PostgreSQL", "Analytics"],
   },
   {
     id: 2,
-    title: "SaaS Analytics Platform",
+    title: "AirDNA - Property Investment",
     category: "Web Apps",
-    description: "Business intelligence dashboard with advanced analytics, reporting, and data visualization features.",
-    image: portfolioWeb2,
-    technologies: ["Next.js", "PostgreSQL", "AWS"],
+    description: "Real estate investment analysis platform with financial projections, market analytics, and comprehensive property details for smart investment decisions.",
+    image: portfolioAirdna,
+    technologies: ["Next.js", "Python", "Machine Learning", "Data Analytics"],
   },
   {
     id: 3,
-    title: "Healthcare Management System",
+    title: "Optiml - Net Zero Real Estate",
     category: "Web Apps",
-    description: "Complete healthcare platform for patient management, appointments, medical records, and analytics.",
-    image: portfolioWeb3,
-    technologies: ["React", "Node.js", "HIPAA Compliant"],
+    description: "AI-powered real estate investment and renovation planning platform focused on sustainability, ESG management, and net-zero carbon goals.",
+    image: portfolioOptiml,
+    technologies: ["React", "AI/ML", "ESG Analytics", "SaaS"],
   },
   {
     id: 4,
-    title: "Real Estate Portal",
+    title: "ExploreLocations - Travel Discovery",
     category: "Web Apps",
-    description: "Property listing and management platform with advanced search, map integration, and virtual tours.",
-    image: portfolioWeb4,
-    technologies: ["Next.js", "Google Maps", "Prisma"],
+    description: "Travel discovery platform helping users find airports, popular flying routes, and scenic driving routes with comprehensive location insights.",
+    image: portfolioExploreLocations,
+    technologies: ["React", "Maps API", "Travel Data", "SEO Optimized"],
   },
   {
     id: 5,
-    title: "Learning Management System",
+    title: "RealEstate Pro - Property Platform",
     category: "Web Apps",
-    description: "Complete LMS for online education with course management, video streaming, and progress tracking.",
-    image: portfolioWeb5,
-    technologies: ["React", "AWS", "Video Streaming"],
+    description: "Professional real estate platform with bid management, property listings, advanced search filters, and comprehensive market analytics dashboard.",
+    image: portfolioRealEstatePro,
+    technologies: ["Next.js", "PostgreSQL", "Real-time", "Dashboard"],
   },
   {
     id: 6,
-    title: "Restaurant POS System",
+    title: "E-Commerce Dashboard",
     category: "Web Apps",
-    description: "Point of sale and restaurant management system with menu management, orders, and analytics.",
-    image: portfolioWeb6,
-    technologies: ["React", "Stripe", "Real-time"],
+    description: "Comprehensive e-commerce management dashboard with real-time analytics, inventory management, and sales tracking for online businesses.",
+    image: portfolioWeb1,
+    technologies: ["React", "Node.js", "MongoDB", "Charts"],
   },
   // Mobile Apps
   {
     id: 7,
-    title: "FitTrack Pro",
+    title: "ShopEase - E-Commerce App",
     category: "Mobile Apps",
-    description: "A fitness tracking mobile app with workout plans, progress monitoring, and personalized recommendations.",
-    image: portfolioMobile1,
-    technologies: ["React Native", "Firebase", "AI"],
+    description: "Feature-rich e-commerce mobile app with flash sales, product discovery, secure checkout, coupon management, and intuitive shopping experience.",
+    image: portfolioEcommerceApp,
+    technologies: ["React Native", "Stripe", "Firebase", "Push Notifications"],
   },
   {
     id: 8,
-    title: "FoodieExpress",
+    title: "EV Charge - Electric Vehicle Charging",
     category: "Mobile Apps",
-    description: "Food delivery app with restaurant listings, order tracking, and secure payment integration.",
-    image: portfolioMobile2,
-    technologies: ["Flutter", "Stripe", "Google Maps"],
+    description: "Smart EV charging station finder app with real-time availability, booking system, charging progress tracking, and route planning integration.",
+    image: portfolioEvCharging,
+    technologies: ["Flutter", "Google Maps", "IoT Integration", "Real-time"],
+  },
+  {
+    id: 9,
+    title: "AutoDealer - Car Marketplace",
+    category: "Mobile Apps",
+    description: "Premium car marketplace app with e-wallet integration, order tracking, brand filtering, and 360° vehicle viewing for seamless car buying experience.",
+    image: portfolioCarMarketplace,
+    technologies: ["React Native", "Payment Gateway", "AR/360°", "Chat"],
   },
   // 3D Modeling
   {
-    id: 9,
+    id: 10,
     title: "Premium Headphones",
     category: "3D Modeling",
-    description: "Photorealistic 3D product visualization for premium wireless headphones with detailed materials and lighting.",
+    description: "Photorealistic 3D product visualization for premium wireless headphones with detailed materials, textures, and studio lighting setup.",
     image: portfolio3d1,
-    technologies: ["Blender", "Substance", "V-Ray"],
+    technologies: ["Blender", "Substance", "V-Ray", "Product Design"],
   },
   {
-    id: 10,
+    id: 11,
     title: "Luxury Villa Visualization",
     category: "3D Modeling",
-    description: "Architectural visualization for a luxury residential project with realistic evening lighting and landscaping.",
+    description: "Architectural visualization for a luxury residential project with realistic evening lighting, landscaping, and interior design elements.",
     image: portfolio3d2,
-    technologies: ["3ds Max", "Corona", "Photoshop"],
+    technologies: ["3ds Max", "Corona", "Photoshop", "Architecture"],
   },
 ];
 
