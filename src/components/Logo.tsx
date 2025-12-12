@@ -5,8 +5,8 @@ const Logo = () => {
     <Link to="/" className="flex items-center gap-3 group">
       {/* Unique Elegant Logo Design */}
       <div className="relative w-12 h-12 flex items-center justify-center">
-        {/* Outer rotating ring on hover */}
-        <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-primary via-secondary to-primary opacity-80 group-hover:animate-spin-slow transition-all duration-500" />
+        {/* Outer rotating ring - always rotating, stops on hover */}
+        <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-primary via-secondary to-primary opacity-80 animate-spin-slow group-hover:animate-none transition-all duration-500" />
         
         {/* Inner hexagon shape */}
         <div className="absolute inset-[3px] rounded-lg bg-gradient-to-br from-secondary to-primary flex items-center justify-center overflow-hidden">
