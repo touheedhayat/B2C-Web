@@ -14,15 +14,25 @@ import portfolioRealEstatePro from "@/assets/portfolio-realestate-pro.png";
 import portfolioWeb1 from "@/assets/portfolio-web-1.jpg";
 
 // Mobile Apps
-import portfolioEcommerceApp from "@/assets/portfolio-ecommerce-app.jpg";
-import portfolioEvCharging from "@/assets/portfolio-ev-charging.jpg";
-import portfolioCarMarketplace from "@/assets/portfolio-car-marketplace.jpg";
-import portfolioMobile1 from "@/assets/portfolio-mobile-1.jpg";
-import portfolioMobile2 from "@/assets/portfolio-mobile-2.jpg";
+import portfolioMobileBanking from "@/assets/portfolio-mobile-banking.jpg";
+import portfolioMobileHealth from "@/assets/portfolio-mobile-health.jpg";
+import portfolioMobileMusic from "@/assets/portfolio-mobile-music.jpg";
+import portfolioMobileSocial from "@/assets/portfolio-mobile-social.jpg";
+import portfolioMobileTravel from "@/assets/portfolio-mobile-travel.jpg";
 
 // 3D Modeling
-import portfolio3d1 from "@/assets/portfolio-3d-1.jpg";
-import portfolio3d2 from "@/assets/portfolio-3d-2.jpg";
+import portfolio3dPerfume from "@/assets/portfolio-3d-perfume.jpg";
+import portfolio3dInterior from "@/assets/portfolio-3d-interior.jpg";
+import portfolio3dCar from "@/assets/portfolio-3d-car.jpg";
+import portfolio3dCharacter from "@/assets/portfolio-3d-character.jpg";
+import portfolio3dSneaker from "@/assets/portfolio-3d-sneaker.jpg";
+
+// UI/UX Design
+import portfolioUiuxCrypto from "@/assets/portfolio-uiux-crypto.jpg";
+import portfolioUiuxLearning from "@/assets/portfolio-uiux-learning.jpg";
+import portfolioUiuxRestaurant from "@/assets/portfolio-uiux-restaurant.jpg";
+import portfolioUiuxSmarthome from "@/assets/portfolio-uiux-smarthome.jpg";
+import portfolioUiuxFitness from "@/assets/portfolio-uiux-fitness.jpg";
 
 const categories = ["All", "Web Apps", "Mobile Apps", "UI/UX Design", "3D Modeling"];
 
@@ -79,127 +89,127 @@ const projects = [
   // Mobile Apps
   {
     id: 7,
-    title: "ShopEase - E-Commerce App",
+    title: "FinBank - Mobile Banking",
     category: "Mobile Apps",
-    description: "Feature-rich e-commerce mobile app with flash sales, product discovery, secure checkout, coupon management, and intuitive shopping experience.",
-    image: portfolioEcommerceApp,
-    technologies: ["React Native", "Stripe", "Firebase", "Push Notifications"],
+    description: "Feature-rich mobile banking app with account dashboard, transaction history, card management, and secure payment features.",
+    image: portfolioMobileBanking,
+    technologies: ["React Native", "Stripe", "Firebase", "Biometrics"],
   },
   {
     id: 8,
-    title: "EV Charge - Electric Vehicle Charging",
+    title: "MediCare - Telemedicine App",
     category: "Mobile Apps",
-    description: "Smart EV charging station finder app with real-time availability, booking system, charging progress tracking, and route planning integration.",
-    image: portfolioEvCharging,
-    technologies: ["Flutter", "Google Maps", "IoT Integration", "Real-time"],
+    description: "Healthcare telemedicine app with video consultations, appointment booking, patient records, and prescription management.",
+    image: portfolioMobileHealth,
+    technologies: ["Flutter", "WebRTC", "HIPAA Compliant", "Cloud"],
   },
   {
     id: 9,
-    title: "AutoDealer - Car Marketplace",
+    title: "SoundWave - Music Streaming",
     category: "Mobile Apps",
-    description: "Premium car marketplace app with e-wallet integration, order tracking, brand filtering, and 360° vehicle viewing for seamless car buying experience.",
-    image: portfolioCarMarketplace,
-    technologies: ["React Native", "Payment Gateway", "AR/360°", "Chat"],
+    description: "Music streaming app with audio player, playlist management, equalizer visualization, and social sharing features.",
+    image: portfolioMobileMusic,
+    technologies: ["React Native", "Audio API", "Firebase", "Social"],
   },
   {
     id: 10,
-    title: "FitTrack Pro - Fitness App",
+    title: "ConnectHub - Social Media",
     category: "Mobile Apps",
-    description: "Complete fitness tracking application with workout plans, progress monitoring, personalized recommendations, and social fitness challenges.",
-    image: portfolioMobile1,
-    technologies: ["React Native", "Firebase", "AI Coach", "HealthKit"],
+    description: "Social media platform with stories, feed, messaging, profile management, and content discovery features.",
+    image: portfolioMobileSocial,
+    technologies: ["Flutter", "Firebase", "Push Notifications", "Chat"],
   },
   {
     id: 11,
-    title: "FoodieExpress - Delivery App",
+    title: "TravelMate - Travel Booking",
     category: "Mobile Apps",
-    description: "Food delivery app with restaurant listings, real-time order tracking, secure payment integration, and personalized recommendations.",
-    image: portfolioMobile2,
-    technologies: ["Flutter", "Stripe", "Google Maps", "Real-time"],
+    description: "Complete travel booking app with destination search, flight booking, hotel reservations, and itinerary planning.",
+    image: portfolioMobileTravel,
+    technologies: ["React Native", "APIs", "Stripe", "Maps"],
   },
   // UI/UX Design
   {
     id: 12,
-    title: "E-Commerce App UI Kit",
+    title: "CryptoTrade - Trading Dashboard",
     category: "UI/UX Design",
-    description: "Complete UI/UX design system for e-commerce applications with dark theme, modern components, and seamless user flows.",
-    image: portfolioEcommerceApp,
-    technologies: ["Figma", "Design System", "Prototyping", "User Research"],
+    description: "Cryptocurrency trading platform UI with real-time charts, portfolio tracking, and advanced trading interface design.",
+    image: portfolioUiuxCrypto,
+    technologies: ["Figma", "Design System", "Prototyping", "Dark Theme"],
   },
   {
     id: 13,
-    title: "EV Charging App Design",
+    title: "EduLearn - Learning Platform",
     category: "UI/UX Design",
-    description: "Modern and intuitive UI/UX design for electric vehicle charging application with map integration and real-time status updates.",
-    image: portfolioEvCharging,
+    description: "Educational platform interface with course management, progress tracking, video lessons, and gamification elements.",
+    image: portfolioUiuxLearning,
     technologies: ["Figma", "Adobe XD", "User Testing", "Wireframes"],
   },
   {
     id: 14,
-    title: "Car Marketplace UI Design",
+    title: "FoodOrder - Restaurant App",
     category: "UI/UX Design",
-    description: "Premium automotive marketplace interface design with clean layouts, intuitive navigation, and engaging visual hierarchy.",
-    image: portfolioCarMarketplace,
+    description: "Restaurant ordering interface with menu design, cart functionality, customization options, and checkout flow.",
+    image: portfolioUiuxRestaurant,
     technologies: ["Figma", "Sketch", "Motion Design", "A/B Testing"],
   },
   {
     id: 15,
-    title: "SaaS Dashboard Design",
+    title: "SmartHome - IoT Control App",
     category: "UI/UX Design",
-    description: "Comprehensive dashboard UI/UX design for SaaS platforms with data visualization, analytics widgets, and responsive layouts.",
-    image: portfolioRealEstatePro,
-    technologies: ["Figma", "Design Tokens", "Component Library", "Accessibility"],
+    description: "Smart home control interface with device management, room scenes, temperature controls, and lighting settings.",
+    image: portfolioUiuxSmarthome,
+    technologies: ["Figma", "Design Tokens", "Component Library", "Dark Mode"],
+  },
+  {
+    id: 16,
+    title: "FitLife - Fitness Tracker",
+    category: "UI/UX Design",
+    description: "Fitness app interface with workout tracking, body metrics, progress charts, and motivational design elements.",
+    image: portfolioUiuxFitness,
+    technologies: ["Figma", "Prototyping", "User Research", "Accessibility"],
   },
   // 3D Modeling
   {
-    id: 16,
-    title: "Premium Headphones 3D",
+    id: 17,
+    title: "Luxury Perfume Visualization",
     category: "3D Modeling",
-    description: "Photorealistic 3D product visualization for premium wireless headphones with detailed materials, textures, and studio lighting setup.",
-    image: portfolio3d1,
+    description: "Photorealistic 3D product visualization for luxury perfume bottle with golden accents and dramatic studio lighting.",
+    image: portfolio3dPerfume,
     technologies: ["Blender", "Substance", "V-Ray", "Product Design"],
   },
   {
-    id: 17,
-    title: "Luxury Villa Visualization",
+    id: 18,
+    title: "Modern Interior Render",
     category: "3D Modeling",
-    description: "Architectural visualization for a luxury residential project with realistic evening lighting, landscaping, and interior design elements.",
-    image: portfolio3d2,
+    description: "Architectural visualization for luxury apartment with panoramic city views, minimalist furniture, and warm evening lighting.",
+    image: portfolio3dInterior,
     technologies: ["3ds Max", "Corona", "Photoshop", "Architecture"],
   },
   {
-    id: 18,
-    title: "Product Packaging 3D",
-    category: "3D Modeling",
-    description: "High-quality 3D product packaging visualization for consumer goods with realistic materials and professional lighting.",
-    image: portfolio3d1,
-    technologies: ["Blender", "KeyShot", "Packaging Design", "CGI"],
-  },
-  {
     id: 19,
-    title: "Interior Design Render",
+    title: "Sports Car Visualization",
     category: "3D Modeling",
-    description: "Photorealistic interior design visualization with furniture modeling, material texturing, and natural lighting simulation.",
-    image: portfolio3d2,
-    technologies: ["3ds Max", "V-Ray", "Interior Design", "Rendering"],
+    description: "High-end automotive CGI visualization featuring a sleek concept sports car with metallic blue finish and studio reflections.",
+    image: portfolio3dCar,
+    technologies: ["Blender", "KeyShot", "Automotive CGI", "Rendering"],
   },
   {
     id: 20,
-    title: "Game Asset Characters",
+    title: "Sci-Fi Robot Character",
     category: "3D Modeling",
-    description: "High-poly character models for gaming with detailed textures, rigging, and animation-ready mesh topology.",
-    image: portfolio3d1,
+    description: "Detailed 3D character design of a futuristic robot warrior with armor plating, energy core, and dynamic pose.",
+    image: portfolio3dCharacter,
     technologies: ["ZBrush", "Maya", "Substance Painter", "Game Dev"],
   },
+  {
+    id: 21,
+    title: "Athletic Sneaker 3D",
+    category: "3D Modeling",
+    description: "Product visualization of modern athletic sneaker with detailed mesh texture, floating angle, and professional lighting.",
+    image: portfolio3dSneaker,
+    technologies: ["Blender", "KeyShot", "Product Design", "E-commerce"],
+  },
 ];
-
-const categoryCounts = {
-  "All": projects.length,
-  "Web Apps": projects.filter(p => p.category === "Web Apps").length,
-  "Mobile Apps": projects.filter(p => p.category === "Mobile Apps").length,
-  "UI/UX Design": projects.filter(p => p.category === "UI/UX Design").length,
-  "3D Modeling": projects.filter(p => p.category === "3D Modeling").length,
-};
 
 const categoryIcons = {
   "All": null,
@@ -227,29 +237,9 @@ const Portfolio = () => {
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
               Our <span className="gradient-text">Portfolio</span>
             </h1>
-            <p className="text-muted-foreground text-lg max-w-3xl mx-auto mb-8">
+            <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
               Explore our collection of successful projects across web development, mobile apps, UI/UX design, and 3D modeling. Each project represents our commitment to excellence.
             </p>
-            
-            {/* Stats */}
-            <div className="flex flex-wrap justify-center gap-8 mt-12">
-              <div className="text-center">
-                <div className="font-display text-4xl font-bold gradient-text">{categoryCounts["Web Apps"]}</div>
-                <p className="text-muted-foreground text-sm mt-1">Web Applications</p>
-              </div>
-              <div className="text-center">
-                <div className="font-display text-4xl font-bold gradient-text">{categoryCounts["Mobile Apps"]}</div>
-                <p className="text-muted-foreground text-sm mt-1">Mobile Apps</p>
-              </div>
-              <div className="text-center">
-                <div className="font-display text-4xl font-bold gradient-text">{categoryCounts["UI/UX Design"]}</div>
-                <p className="text-muted-foreground text-sm mt-1">UI/UX Designs</p>
-              </div>
-              <div className="text-center">
-                <div className="font-display text-4xl font-bold gradient-text">{categoryCounts["3D Modeling"]}</div>
-                <p className="text-muted-foreground text-sm mt-1">3D Projects</p>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -427,11 +417,11 @@ const Portfolio = () => {
 
             {/* 3D Modeling Section */}
             {(activeCategory === "All" || activeCategory === "3D Modeling") && (
-              <div>
+              <div className="mb-16">
                 {activeCategory === "All" && (
                   <div className="flex items-center gap-3 mb-8">
                     <Box className="w-6 h-6 text-primary" />
-                    <h2 className="font-display text-2xl font-bold text-foreground">3D Modeling & Visualization</h2>
+                    <h2 className="font-display text-2xl font-bold text-foreground">3D Modeling</h2>
                   </div>
                 )}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -476,17 +466,17 @@ const Portfolio = () => {
         </section>
 
         {/* CTA Section */}
-        <section className="py-24 bg-card">
+        <section className="py-24 bg-card border-t border-border">
           <div className="container mx-auto px-4 text-center">
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-6">
-              Want to See Your Project <span className="gradient-text">Here?</span>
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-6">
+              Ready to Start Your Project?
             </h2>
-            <p className="text-muted-foreground text-lg mb-10 max-w-2xl mx-auto">
-              Let's work together to create something amazing. Share your idea and let's bring it to life.
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8">
+              Let's discuss how we can bring your vision to life with our expertise in web, mobile, UI/UX, and 3D development.
             </p>
             <Link to="/contact">
-              <Button variant="hero" size="xl">
-                Start Your Project
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
+                Get in Touch
               </Button>
             </Link>
           </div>

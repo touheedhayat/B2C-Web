@@ -103,7 +103,7 @@ export default {
         "fade-in-right": "fade-in-right 0.6s ease-out forwards",
         "scale-in": "scale-in 0.4s ease-out forwards",
         "slide-up": "slide-up 0.6s ease-out forwards",
-        "spin-slow": "spin-slow 3s linear infinite",
+        "spin-slow": "spin-slow 15s linear infinite",
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
