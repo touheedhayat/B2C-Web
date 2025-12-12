@@ -107,8 +107,8 @@ const Footer = () => {
                 <MapPin className="w-5 h-5 text-primary mt-0.5" />
                 <div>
                   <p className="text-sm text-muted-foreground">
-                    B-219, Block 10 Gulshan-e-Iqbal,<br />
-                    Karachi City, Sindh 75300
+                    71-75 Shelton Street, Covent Garden,<br />
+                    London, United Kingdom, WC2H 9JQ
                   </p>
                 </div>
               </div>

@@ -1,36 +1,36 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Monitor, Smartphone, Box, Sparkles, ShoppingCart, Bot } from "lucide-react";
+import { ArrowRight, Monitor, Smartphone, Box, Sparkles, ShoppingCart, Bot, Rocket, BarChart, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroBg from "@/assets/hero-bg.jpg";
 
 const services = [
   {
-    icon: Smartphone,
-    title: "Mobile App Development",
-    description: "A mobile app should feel natural, useful, and memorable. We develop & design mobile applications for startups and businesses across iOS and Android.",
+    icon: Rocket,
+    title: "Custom Product Development",
+    description: "Building scalable, high-performance applications tailored to your needs. Transform your ideas into reality with our expert development team.",
   },
   {
-    icon: Monitor,
-    title: "Customized Web App",
-    description: "Our web app development offerings are designed to provide seamless, robust, and scalable solutions tailored to your unique business needs.",
+    icon: BarChart,
+    title: "Expert Product Management",
+    description: "We don't just build products; we handle, optimize, and scale them to ensure your ideas thrive in the real world.",
   },
   {
-    icon: ShoppingCart,
-    title: "E-Commerce Development",
-    description: "As a leading ecommerce development company, we design and develop custom ecommerce platforms that help brands sell smarter.",
+    icon: Users,
+    title: "Flexible Developer Hiring",
+    description: "Hire skilled developers on a monthly basis, perfectly matched to your requirements, with full transparency and management support.",
   },
   {
     icon: Bot,
-    title: "AI Chatbots & AI Agents",
-    description: "We're a leading provider of AI agents and AI chatbots, helping businesses deliver instant, accurate, and personalized interactions.",
+    title: "AI & Automation Solutions",
+    description: "Leverage the power of AI with image recognition, audio processing, machine learning, and intelligent automation for your business.",
   },
 ];
 
 const stats = [
-  { value: "10+", label: "Years in digital marketing & development" },
-  { value: "10K+", label: "Successful projects delivered" },
-  { value: "2500+", label: "Satisfied clients worldwide" },
-  { value: "100M+", label: "Revenue generated for clients" },
+  { value: "8+", label: "Years of Experience" },
+  { value: "100+", label: "Projects Delivered" },
+  { value: "50+", label: "Happy Clients" },
+  { value: "24/7", label: "Support & Collaboration" },
 ];
 
 const HeroSection = () => {
@@ -53,11 +53,11 @@ const HeroSection = () => {
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center max-w-4xl mx-auto">
           <h1 className="font-display text-4xl md:text-5xl lg:text-7xl font-bold mb-6 animate-fade-in">
-            Full-Service Agency for{" "}
-            <span className="gradient-text">Software, Apps, and Web Development</span>
+            Transforming Ideas Into{" "}
+            <span className="gradient-text">Digital Reality</span>
           </h1>
           <p className="text-muted-foreground text-lg md:text-xl mb-10 max-w-3xl mx-auto animate-fade-in" style={{ animationDelay: "0.2s" }}>
-            With a decade of experience in digital product development, we've transformed ideas into interactive apps, custom web platforms, e-commerce stores, and SaaS solutions. At B2C Services, we focus on building custom software that launches 50% faster, grows with your business, and strengthens your online presence.
+            B2C Services Limited is a product development company transforming ideas into reality for startups and enterprises worldwide. We build high-performance, scalable, and innovative applications—helping clients grow, raise funds, and strengthen their digital presence. With over 8 years of experience, we bring together modern JavaScript frameworks, cross-platform mobile development, AI, and backend expertise under one roof.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in" style={{ animationDelay: "0.4s" }}>
             <Link to="/contact">
@@ -83,11 +83,10 @@ const ServicesPreview = () => {
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="section-title mb-4">
-            Award-Winning Digital Products &{" "}
-            <span className="gradient-text">Software Solutions</span>
+            Our Core <span className="gradient-text">Services</span>
           </h2>
           <p className="section-subtitle">
-            Software doesn't have to be boring. From SaaS to apps to websites to enterprise tools, we turn complex ideas into digital products people actually love to use.
+            We combine technical excellence with clear communication, providing real-time updates and smooth collaboration. Whether it's Building A Product, Managing Product end-to-end, or Hiring Skilled Developers monthly, B2C Services ensures your success is our mission.
           </p>
         </div>
 

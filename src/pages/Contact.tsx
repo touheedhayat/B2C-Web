@@ -240,9 +240,9 @@ const Contact = () => {
                     <div>
                       <h4 className="text-foreground font-semibold mb-1">Address</h4>
                       <p className="text-muted-foreground">
-                        B-219, Block 10 Gulshan-e-Iqbal,<br />
-                        Karachi City, Sindh<br />
-                        75300
+                        71-75 Shelton Street, Covent Garden,<br />
+                        London, United Kingdom<br />
+                        WC2H 9JQ
                       </p>
                     </div>
                   </div>

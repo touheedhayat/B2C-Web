@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useState, useEffect, useRef } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -16,64 +17,70 @@ import {
   MessageSquare,
   Brain,
   Zap,
-  Globe
+  Globe,
+  Code,
+  Settings,
+  Users,
+  Rocket,
+  BarChart,
+  Briefcase
 } from "lucide-react";
 import aiChatbot from "@/assets/ai-chatbot.jpg";
 
 const services = [
   {
+    icon: Rocket,
+    title: "Custom Product Development",
+    description: "Building scalable, high-performance applications tailored to your needs. We transform ideas into reality for startups and enterprises worldwide, helping clients grow, raise funds, and strengthen their digital presence.",
+    features: ["Scalable Architecture", "High-Performance Apps", "Startup to Enterprise", "Fundraising Support"],
+    color: "from-blue-500/20 to-cyan-500/20",
+  },
+  {
+    icon: BarChart,
+    title: "Expert Product Management",
+    description: "We don't just build products; we handle, optimize, and scale them to ensure your ideas thrive in the real world. End-to-end product management with real-time updates and smooth collaboration.",
+    features: ["Product Optimization", "Scaling Solutions", "End-to-End Management", "Real-time Updates"],
+    color: "from-green-500/20 to-emerald-500/20",
+  },
+  {
+    icon: Users,
+    title: "Flexible Developer Hiring",
+    description: "Hire skilled developers on a monthly basis, perfectly matched to your requirements, with full transparency and management support. Get the right talent when you need it.",
+    features: ["Monthly Hiring", "Skill Matching", "Full Transparency", "Management Support"],
+    color: "from-purple-500/20 to-pink-500/20",
+  },
+  {
     icon: Monitor,
     title: "Web Application Development",
-    description: "We build robust, scalable web applications using modern technologies. From complex SaaS platforms to enterprise solutions, we deliver products that drive business growth.",
-    features: ["React & Next.js", "Node.js Backend", "Cloud Integration", "API Development"],
-    color: "from-blue-500/20 to-cyan-500/20",
+    description: "We build robust, scalable web applications using modern JavaScript frameworks. From Next.js to Strapi, we deliver products that drive business growth.",
+    features: ["Next.js & React", "Strapi CMS", "Payment Gateway Integration", "Modern Frameworks"],
+    color: "from-orange-500/20 to-red-500/20",
   },
   {
     icon: Smartphone,
     title: "Mobile App Development",
-    description: "Native and cross-platform mobile applications that feel natural and perform flawlessly. We develop apps for iOS and Android that users love.",
-    features: ["React Native", "Flutter", "iOS Native", "Android Native"],
-    color: "from-green-500/20 to-emerald-500/20",
-  },
-  {
-    icon: Box,
-    title: "3D Modeling & Animation",
-    description: "Stunning 3D visualizations, product renders, and animations. We bring your ideas to life with photorealistic quality and attention to detail.",
-    features: ["Product Visualization", "Architectural Renders", "3D Animation", "AR/VR Ready"],
-    color: "from-purple-500/20 to-pink-500/20",
-  },
-  {
-    icon: ShoppingCart,
-    title: "E-Commerce Development",
-    description: "Complete e-commerce solutions that convert visitors into customers. From Shopify to custom platforms, we build stores that sell.",
-    features: ["Shopify & WooCommerce", "Custom Platforms", "Payment Integration", "Inventory Management"],
-    color: "from-orange-500/20 to-red-500/20",
-  },
-  {
-    icon: Bot,
-    title: "AI & Chatbot Solutions",
-    description: "Intelligent automation that enhances customer experience. We develop AI chatbots and agents that understand and respond naturally.",
-    features: ["NLP Integration", "Custom AI Models", "24/7 Automation", "Multi-platform Support"],
+    description: "Cross-platform mobile applications using React Native and Expo. We develop apps for iOS and Android with push notifications and native performance.",
+    features: ["React Native", "Expo", "Push Notifications", "iOS & Android"],
     color: "from-violet-500/20 to-indigo-500/20",
   },
   {
-    icon: Palette,
-    title: "UI/UX Design",
-    description: "User-centered design that delights and converts. We create intuitive interfaces that make complex tasks feel simple.",
-    features: ["User Research", "Wireframing", "Prototyping", "Design Systems"],
+    icon: Bot,
+    title: "Artificial Intelligence Solutions",
+    description: "AI solutions including image recognition, audio processing, deep learning, machine learning, recommendation engines, and business intelligence.",
+    features: ["Image Recognition", "Audio Processing", "Machine Learning", "Business Intelligence"],
     color: "from-pink-500/20 to-rose-500/20",
   },
   {
-    icon: Search,
-    title: "SEO & Digital Marketing",
-    description: "Drive organic traffic and grow your online presence. Our data-driven strategies deliver measurable results.",
-    features: ["Technical SEO", "Content Strategy", "PPC Campaigns", "Analytics"],
+    icon: Globe,
+    title: "Realtime Communication",
+    description: "Build real-time features with WebRTC, Agora.io, PusherJS, and Socket.io. Enable live communication, video calls, and instant messaging in your applications.",
+    features: ["WebRTC", "Agora.io", "Socket.io", "PusherJS"],
     color: "from-yellow-500/20 to-amber-500/20",
   },
   {
     icon: Cloud,
     title: "Cloud & DevOps",
-    description: "Scalable infrastructure and automated deployments. We optimize your operations for reliability and performance.",
+    description: "Scalable infrastructure and automated deployments. We optimize your operations for reliability and performance with modern cloud technologies.",
     features: ["AWS & Azure", "CI/CD Pipelines", "Kubernetes", "24/7 Monitoring"],
     color: "from-teal-500/20 to-cyan-500/20",
   },
@@ -102,6 +109,111 @@ const aiFeatures = [
   },
 ];
 
+const technologies = [
+  // Development
+  "Python", "TypeScript", "Node.js", "NestJS", "Express.js", "React", "Redux",
+  "Angular", "RxJS", "NgRX", "Vue", "Vuex", "JavaScript",
+  // Web App Development
+  "Next.js", "Strapi", "Payment Gateway Integration",
+  // Mobile App Development
+  "React Native", "Expo", "Push Notifications",
+  // AI
+  "Image Recognition", "Audio Processing", "Deep Learning", "Machine Learning", 
+  "Recommendation Engines", "Business Intelligence",
+  // Realtime Communication
+  "WebRTC", "Agora.io", "PusherJS", "Socket.io",
+  // Payment Gateways
+  "Stripe", "PayPal", "Braintree",
+  // Project Management Tools
+  "Jira", "Trello", "Confluence", "Monday.com",
+  // Databases
+  "MongoDB", "PostgreSQL", "MySQL", "MariaDB", "DynamoDB",
+  // Web3
+  "Solidity", "Solana", "Hyperledger", "Blockchain"
+];
+
+const TechnologiesSection = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [visibleTechs, setVisibleTechs] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+            // Animate tech badges with stagger
+            technologies.forEach((tech, index) => {
+              setTimeout(() => {
+                setVisibleTechs((prev) => new Set(prev).add(tech));
+              }, index * 50); // 50ms delay between each badge
+            });
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
+
+  return (
+    <section ref={sectionRef} className="py-24 bg-background relative overflow-hidden">
+      {/* Animated background gradient */}
+      <div className="absolute inset-0 opacity-30">
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
+      </div>
+
+      <div className="container mx-auto px-4 relative z-10">
+        <div 
+          className={`text-center mb-16 transition-all duration-1000 ${
+            isVisible 
+              ? 'opacity-100 translate-y-0' 
+              : 'opacity-0 translate-y-8'
+          }`}
+        >
+          <h2 className="section-title mb-4">
+            Technologies We <span className="gradient-text">Master</span>
+          </h2>
+          <p className="section-subtitle">
+            We stay ahead of the curve with the latest technologies and frameworks.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap justify-center gap-4">
+          {technologies.map((tech, index) => (
+            <span
+              key={tech}
+              className={`px-6 py-3 rounded-full bg-card border border-border text-foreground font-medium 
+                transition-all duration-500 cursor-default
+                hover:border-primary hover:text-primary hover:scale-110 hover:shadow-lg hover:shadow-primary/20
+                ${visibleTechs.has(tech) 
+                  ? 'opacity-100 translate-y-0 scale-100' 
+                  : 'opacity-0 translate-y-4 scale-95'
+                }`}
+              style={{
+                transitionDelay: `${index * 50}ms`
+              }}
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
 const Services = () => {
   return (
     <div className="min-h-screen bg-background">
@@ -115,7 +227,7 @@ const Services = () => {
               Our <span className="gradient-text">Services</span>
             </h1>
             <p className="text-muted-foreground text-lg max-w-3xl mx-auto mb-10">
-              End-to-end digital solutions that transform your business. From concept to deployment, we've got you covered with cutting-edge technology and creative expertise.
+              B2C Services Limited is a product development company transforming ideas into reality for startups and enterprises worldwide. We build high-performance, scalable, and innovative applications—helping clients grow, raise funds, and strengthen their digital presence.
             </p>
             <Link to="/contact">
               <Button variant="hero" size="lg">
@@ -262,33 +374,7 @@ const Services = () => {
         </section>
 
         {/* Technologies Section */}
-        <section className="py-24 bg-background">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-16">
-              <h2 className="section-title mb-4">
-                Technologies We <span className="gradient-text">Master</span>
-              </h2>
-              <p className="section-subtitle">
-                We stay ahead of the curve with the latest technologies and frameworks.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap justify-center gap-4">
-              {[
-                "React", "Next.js", "Node.js", "TypeScript", "Python", "Flutter",
-                "React Native", "AWS", "Azure", "MongoDB", "PostgreSQL", "Firebase",
-                "OpenAI", "TensorFlow", "Docker", "Kubernetes", "GraphQL", "Stripe"
-              ].map((tech) => (
-                <span
-                  key={tech}
-                  className="px-6 py-3 rounded-full bg-card border border-border text-foreground font-medium hover:border-primary hover:text-primary transition-colors cursor-default"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
+        <TechnologiesSection />
 
         {/* CTA Section */}
         <section className="py-24 bg-card">

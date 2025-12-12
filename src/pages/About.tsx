@@ -29,11 +29,11 @@ const values = [
 ];
 
 const milestones = [
-  { year: "2014", title: "Company Founded", description: "Started with a vision to transform digital experiences" },
-  { year: "2016", title: "100+ Projects", description: "Reached our first major milestone in project delivery" },
-  { year: "2018", title: "Global Expansion", description: "Extended our services to international markets" },
-  { year: "2020", title: "AI Integration", description: "Pioneered AI-powered solutions for clients" },
-  { year: "2024", title: "10K+ Projects", description: "Celebrating a decade of digital excellence" },
+  { year: "2016", title: "Company Founded", description: "Started with a vision to transform ideas into digital reality" },
+  { year: "2018", title: "First Major Projects", description: "Delivered high-performance applications for startups and enterprises" },
+  { year: "2020", title: "AI & Automation", description: "Integrated AI solutions and automation into our service offerings" },
+  { year: "2022", title: "Global Expansion", description: "Extended services to clients worldwide with flexible developer hiring" },
+  { year: "2024", title: "100+ Projects", description: "Celebrating 8+ years of delivering value and technical excellence" },
 ];
 
 const About = () => {
@@ -52,10 +52,10 @@ const About = () => {
                   <span className="gradient-text">Digital Reality</span>
                 </h1>
                 <p className="text-muted-foreground text-lg mb-8">
-                  We build high-performance, scalable applications that help startups and enterprises grow, raise funds, and strengthen their digital presence.
+                  B2C Services Limited is a product development company transforming ideas into reality for startups and enterprises worldwide. We build high-performance, scalable, and innovative applications—helping clients grow, raise funds, and strengthen their digital presence. We bring together the power of modern JavaScript frameworks, cross-platform mobile development, AI, and backend expertise under one roof. With over 8 years of experience, our team focuses on delivering value—not just technology.
                 </p>
                 <div className="space-y-4">
-                  {["10+ Years of Excellence", "2500+ Happy Clients", "Award-Winning Team"].map((item) => (
+                  {["8+ Years of Experience", "100+ Projects Delivered", "Technical Excellence & Clear Communication"].map((item) => (
                     <div key={item} className="flex items-center gap-3">
                       <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center">
                         <Check className="w-4 h-4 text-primary" />

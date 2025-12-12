@@ -19,6 +19,9 @@ import portfolioMobileHealth from "@/assets/portfolio-mobile-health.jpg";
 import portfolioMobileMusic from "@/assets/portfolio-mobile-music.jpg";
 import portfolioMobileSocial from "@/assets/portfolio-mobile-social.jpg";
 import portfolioMobileTravel from "@/assets/portfolio-mobile-travel.jpg";
+import portfolioEvCharging from "@/assets/portfolio-ev-charging.jpg";
+import portfolioEcommerceApp from "@/assets/portfolio-ecommerce-app.jpg";
+import portfolioCarMarketplace from "@/assets/portfolio-car-marketplace.jpg";
 
 // 3D Modeling
 import portfolio3dPerfume from "@/assets/portfolio-3d-perfume.jpg";
@@ -26,6 +29,7 @@ import portfolio3dInterior from "@/assets/portfolio-3d-interior.jpg";
 import portfolio3dCar from "@/assets/portfolio-3d-car.jpg";
 import portfolio3dCharacter from "@/assets/portfolio-3d-character.jpg";
 import portfolio3dSneaker from "@/assets/portfolio-3d-sneaker.jpg";
+import portfolio3dCharacterElderly from "@/assets/portfolio-3d-1.jpg";
 
 // UI/UX Design
 import portfolioUiuxCrypto from "@/assets/portfolio-uiux-crypto.jpg";
@@ -127,6 +131,30 @@ const projects = [
     image: portfolioMobileTravel,
     technologies: ["React Native", "APIs", "Stripe", "Maps"],
   },
+  {
+    id: 22,
+    title: "ChargePoint - EV Charging Network",
+    category: "Mobile Apps",
+    description: "Comprehensive electric vehicle charging app with station locator, real-time availability, booking system, charging progress tracking, and payment integration.",
+    image: portfolioEvCharging,
+    technologies: ["Flutter", "Maps API", "Payment Gateway", "IoT Integration"],
+  },
+  {
+    id: 23,
+    title: "ShopEasy - E-Commerce Mobile App",
+    category: "Mobile Apps",
+    description: "Modern e-commerce mobile app with flash sales, product discovery, shopping cart, secure checkout, order tracking, and personalized recommendations.",
+    image: portfolioEcommerceApp,
+    technologies: ["React Native", "Stripe", "Firebase", "Push Notifications"],
+  },
+  {
+    id: 24,
+    title: "AutoMarket - Car Marketplace",
+    category: "Mobile Apps",
+    description: "Premium car marketplace app with advanced search, 360° views, booking system, e-wallet integration, chat with dealers, and transaction history.",
+    image: portfolioCarMarketplace,
+    technologies: ["Flutter", "3D Viewer", "Payment Integration", "Real-time Chat"],
+  },
   // UI/UX Design
   {
     id: 12,
@@ -208,6 +236,14 @@ const projects = [
     description: "Product visualization of modern athletic sneaker with detailed mesh texture, floating angle, and professional lighting.",
     image: portfolio3dSneaker,
     technologies: ["Blender", "KeyShot", "Product Design", "E-commerce"],
+  },
+  {
+    id: 25,
+    title: "Stylized Character Design - Elderly Gentleman",
+    category: "3D Modeling",
+    description: "Detailed 3D character modeling of a stylized elderly gentleman with exaggerated features. Includes multiple poses, wireframe studies, and concept art integration. Features hand-drawn aesthetic with professional 3D rendering techniques showcasing character from different angles.",
+    image: portfolio3dCharacterElderly,
+    technologies: ["Blender", "ZBrush", "Maya", "Character Design", "3D Sculpting", "Concept Art"],
   },
 ];
 
