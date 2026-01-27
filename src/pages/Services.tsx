@@ -361,12 +361,13 @@ const Services = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
               {[
                 { step: "01", title: "Discovery", description: "We dive deep into understanding your business, goals, and challenges." },
                 { step: "02", title: "Strategy", description: "We craft a detailed roadmap with clear milestones and deliverables." },
                 { step: "03", title: "Development", description: "Our team brings your vision to life with agile development practices." },
-                { step: "04", title: "Launch", description: "We ensure a smooth launch and provide ongoing support and optimization." },
+                { step: "04", title: "Launch", description: "We ensure a smooth launch with thorough testing and deployment." },
+                { step: "05", title: "Maintenance", description: "Ongoing support, updates, security patches, and performance optimization." },
               ].map((phase) => (
                 <div key={phase.step} className="text-center">
                   <div className="w-20 h-20 rounded-full bg-gradient-to-br from-secondary to-primary flex items-center justify-center mx-auto mb-6">
