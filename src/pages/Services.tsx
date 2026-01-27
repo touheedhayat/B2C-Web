@@ -84,6 +84,13 @@ const services = [
     features: ["AWS & Azure", "CI/CD Pipelines", "Kubernetes", "24/7 Monitoring"],
     color: "from-teal-500/20 to-cyan-500/20",
   },
+  {
+    icon: Settings,
+    title: "Maintenance & Support",
+    description: "Keep your applications running smoothly with our comprehensive maintenance services. We handle updates, security patches, performance optimization, and 24/7 monitoring.",
+    features: ["Bug Fixes & Updates", "Security Patches", "Performance Tuning", "24/7 Support"],
+    color: "from-slate-500/20 to-gray-500/20",
+  },
 ];
 
 const aiFeatures = [

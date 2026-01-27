@@ -27,7 +27,7 @@ const services = [
 ];
 
 const stats = [
-  { value: "8+", label: "Years of Experience" },
+  { value: "5+", label: "Years of Experience" },
   { value: "100+", label: "Projects Delivered" },
   { value: "50+", label: "Happy Clients" },
   { value: "24/7", label: "Support & Collaboration" },
@@ -57,7 +57,7 @@ const HeroSection = () => {
             <span className="gradient-text">Digital Reality</span>
           </h1>
           <p className="text-muted-foreground text-lg md:text-xl mb-10 max-w-3xl mx-auto animate-fade-in" style={{ animationDelay: "0.2s" }}>
-            B2C Services Limited is a product development company transforming ideas into reality for startups and enterprises worldwide. We build high-performance, scalable, and innovative applications—helping clients grow, raise funds, and strengthen their digital presence. With over 8 years of experience, we bring together modern JavaScript frameworks, cross-platform mobile development, AI, and backend expertise under one roof.
+            B2C Services Limited is a product development company transforming ideas into reality for startups and enterprises worldwide. We build high-performance, scalable, and innovative applications—helping clients grow, raise funds, and strengthen their digital presence. With over 5 years of experience, we bring together modern JavaScript frameworks, cross-platform mobile development, AI, and backend expertise under one roof.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in" style={{ animationDelay: "0.4s" }}>
             <Link to="/contact">
