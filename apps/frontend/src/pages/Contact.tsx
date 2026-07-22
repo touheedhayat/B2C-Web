@@ -4,8 +4,10 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin, Send } from "lucide-react";
+import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin, Send, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { submitContactForm } from "@/lib/forms";
+import { ADDRESSES, COMPANY_EMAIL, PHONES, SOCIAL_LINKS } from "@/constants/contact";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -17,19 +19,33 @@ const Contact = () => {
     country: "",
     message: "",
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast.success("Thank you for your message! We'll get back to you soon.");
-    setFormData({
-      firstName: "",
-      lastName: "",
-      email: "",
-      phone: "",
-      company: "",
-      country: "",
-      message: "",
-    });
+    setIsSubmitting(true);
+    try {
+      const result = await submitContactForm(formData);
+      if (result.ok) {
+        toast.success(result.message ?? "Thank you for your message! We'll get back to you soon.");
+        setFormData({
+          firstName: "",
+          lastName: "",
+          email: "",
+          phone: "",
+          company: "",
+          country: "",
+          message: "",
+        });
+      } else {
+        toast.error(result.message ?? "Failed to send. Please try again.");
+      }
+    } catch (err) {
+      console.error("Contact form error:", err);
+      toast.error("Could not submit form. Check your connection and Firebase setup.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -161,8 +177,19 @@ const Contact = () => {
                     />
                   </div>
 
-                  <Button type="submit" variant="hero" size="lg" className="w-full md:w-auto">
-                    <Send className="mr-2 w-5 h-5" /> Send Message
+                  <Button
+                    type="submit"
+                    variant="hero"
+                    size="lg"
+                    className="w-full md:w-auto"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? (
+                      <Loader2 className="mr-2 w-5 h-5 animate-spin" />
+                    ) : (
+                      <Send className="mr-2 w-5 h-5" />
+                    )}{" "}
+                    Send Message
                   </Button>
                 </form>
               </div>
@@ -175,8 +202,8 @@ const Contact = () => {
                   </h2>
                   <p className="text-muted-foreground mb-6">
                     If you have any RFP requirements please share them with us at{" "}
-                    <a href="mailto:info@b2cservices.com" className="text-primary hover:underline">
-                      info@b2cservices.com
+                    <a href={`mailto:${COMPANY_EMAIL}`} className="text-primary hover:underline">
+                      {COMPANY_EMAIL}
                     </a>{" "}
                     and if you are looking for a career-related enquiry please check our{" "}
                     <a href="#" className="text-primary hover:underline">
@@ -204,7 +231,9 @@ const Contact = () => {
                     <Instagram className="w-5 h-5" />
                   </a>
                   <a
-                    href="#"
+                    href={SOCIAL_LINKS.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="w-12 h-12 rounded-full bg-muted flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300"
                   >
                     <Linkedin className="w-5 h-5" />
@@ -219,7 +248,11 @@ const Contact = () => {
                     </div>
                     <div>
                       <h4 className="text-foreground font-semibold mb-1">Phone</h4>
-                      <p className="text-muted-foreground">(+92) 316 7856 990</p>
+                      {PHONES.map((phone) => (
+                        <p key={phone.label} className="text-muted-foreground">
+                          {phone.label}: {phone.value}
+                        </p>
+                      ))}
                     </div>
                   </div>
 
@@ -229,7 +262,7 @@ const Contact = () => {
                     </div>
                     <div>
                       <h4 className="text-foreground font-semibold mb-1">Email</h4>
-                      <p className="text-muted-foreground">info@b2cservices.com</p>
+                      <p className="text-muted-foreground">{COMPANY_EMAIL}</p>
                     </div>
                   </div>
 
@@ -237,13 +270,20 @@ const Contact = () => {
                     <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
                       <MapPin className="w-5 h-5 text-primary" />
                     </div>
-                    <div>
-                      <h4 className="text-foreground font-semibold mb-1">Address</h4>
-                      <p className="text-muted-foreground">
-                        71-75 Shelton Street, Covent Garden,<br />
-                        London, United Kingdom<br />
-                        WC2H 9JQ
-                      </p>
+                    <div className="space-y-4">
+                      {ADDRESSES.map((address) => (
+                        <div key={address.label}>
+                          <h4 className="text-foreground font-semibold mb-1">{address.label}</h4>
+                          <p className="text-muted-foreground">
+                            {address.lines.map((line) => (
+                              <span key={line}>
+                                {line}
+                                <br />
+                              </span>
+                            ))}
+                          </p>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>

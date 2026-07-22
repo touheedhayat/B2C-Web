@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Calendar, User } from "lucide-react";
+import { ArrowRight, Calendar, User, Loader2 } from "lucide-react";
+import { toast } from "sonner";
+import { submitNewsletterEmail } from "@/lib/forms";
 
 const blogPosts = [
   {
@@ -62,6 +65,27 @@ const blogPosts = [
 ];
 
 const Blog = () => {
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [newsletterLoading, setNewsletterLoading] = useState(false);
+
+  const handleNewsletterSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const email = newsletterEmail.trim();
+    if (!email) {
+      toast.error("Please enter your email.");
+      return;
+    }
+    setNewsletterLoading(true);
+    const result = await submitNewsletterEmail(email);
+    setNewsletterLoading(false);
+    if (result.ok) {
+      toast.success(result.message ?? "Subscribed successfully!");
+      setNewsletterEmail("");
+    } else {
+      toast.error(result.message ?? "Subscription failed. Please try again.");
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
@@ -141,16 +165,19 @@ const Blog = () => {
             <p className="text-muted-foreground text-lg mb-10 max-w-2xl mx-auto">
               Get the latest insights, tips, and industry news delivered straight to your inbox.
             </p>
-            <div className="max-w-md mx-auto flex gap-4">
+            <form onSubmit={handleNewsletterSubmit} className="max-w-md mx-auto flex gap-4">
               <input
                 type="email"
                 placeholder="Enter your email"
                 className="flex-1 px-4 py-3 rounded-full bg-card border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                value={newsletterEmail}
+                onChange={(e) => setNewsletterEmail(e.target.value)}
+                disabled={newsletterLoading}
               />
-              <Button variant="hero" size="lg">
-                Subscribe
+              <Button type="submit" variant="hero" size="lg" disabled={newsletterLoading}>
+                {newsletterLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Subscribe"}
               </Button>
-            </div>
+            </form>
           </div>
         </section>
       </main>

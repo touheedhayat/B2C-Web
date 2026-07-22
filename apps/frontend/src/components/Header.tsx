@@ -40,9 +40,11 @@ const Header = () => {
 
           {/* CTA Button */}
           <div className="hidden lg:flex items-center gap-4">
-            <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground">
-              <Phone className="w-5 h-5" />
-            </Button>
+            <Link to="/contact">
+              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground">
+                <Phone className="w-5 h-5" />
+              </Button>
+            </Link>
             <Link to="/contact">
               <Button className="btn-primary">
                 Get Started
