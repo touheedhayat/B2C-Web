@@ -1,6 +1,7 @@
 [build]
-  command = "npm install && npm run build"
+  command = "rm -rf node_modules && npm install && npm run build"
   publish = "apps/frontend/dist"
 
 [build.environment]
   NODE_VERSION = "20"
+  NPM_CONFIG_PRODUCTION = "false"
